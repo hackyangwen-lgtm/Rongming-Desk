@@ -1231,9 +1231,21 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
     result
 }
 
+pub const DISPLAY_APP_NAME: &str = "荣铭Desk";
+
 #[inline]
 pub fn get_app_name() -> String {
     hbb_common::config::APP_NAME.read().unwrap().clone()
+}
+
+#[inline]
+pub fn get_display_app_name() -> String {
+    let app_name = get_app_name();
+    if app_name == "RongMingDesk" || app_name == "RustDesk" {
+        DISPLAY_APP_NAME.to_owned()
+    } else {
+        app_name
+    }
 }
 
 #[inline]
