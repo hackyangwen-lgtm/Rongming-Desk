@@ -703,6 +703,9 @@ Future<bool?>? _activeLoginDialog;
 
 // call this directly
 Future<bool?> loginDialog() {
+  if (bind.isDisableAccount()) {
+    return Future.value(false);
+  }
   final activeDialog = _activeLoginDialog;
   if (activeDialog != null) {
     return activeDialog;
